@@ -301,7 +301,8 @@ the confirmation tag.
 
 The extension defined in this document simplifies this mechanism as follows. The
 input to the confirmed transcript hash is the FramedContent containing the
-SHeader with empty `epoch_identifier`. The confirmation tag is not used.
+SHeader with empty `epoch_identifier` and no signature. The confirmation tag is
+not used.
 
 # Delivering SCommits without the Ratchet Tree
 
