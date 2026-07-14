@@ -28,6 +28,7 @@ author:
     fullname: Marta Mularczyk
     organization: AWS Wickr
     email: mulmarta@amazon.com
+ -
     fullname: Joël Alwen
     organization: AWS Wickr
     email: alwenjo@amazon.com
