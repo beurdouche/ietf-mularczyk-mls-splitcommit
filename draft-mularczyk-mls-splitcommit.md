@@ -42,7 +42,7 @@ informative:
 
 ---
 
-abstract
+--- abstract
 
 Splittable commits are an extension to the MLS protocol {{!RFC940}} that reduces
 the amount of data group members must download at no cost. It is compatible with
@@ -76,7 +76,7 @@ The following scenario examplifies the redundant data downloaded in a regular
 MLS Commit which this extension drops. Consider the ratchet tree from
 {{Section 7.4 of !RFC9420}}:
 
-```
+~~~
       Y
       |
     .-+-.
@@ -86,8 +86,7 @@ MLS Commit which this extension drops. Consider the ratchet tree from
 A   B   C   D
 
 0   1   2   3
-```
-
+~~~
 {: #evolution-tree title="A Full Tree with One Unmerged Leaf" }
 
 In an MLS group with a ratchet tree of this form, a Commit from member 0
@@ -115,7 +114,7 @@ In this extension, an individual commit is represented as an ICommit object
 while the large commits carrying all ciphertexts and new public keys are
 represented as splittable commits, SCommit, objects.
 
-```
+~~~
 A          B          C          D
 | E(B; X') |          |          |
 +--------->|          |          |
@@ -126,11 +125,10 @@ A          B          C          D
 | E(D; Y') |          |          |
 +------------------------------->|
 |          |          |          |
-```
-
+~~~
 {: #server-aided-direct title="A committer creates per-member commits" }
 
-```
+~~~
 A          DS         B          C          D
 | E(B; X') |          |          |          |
 | E(C; Y') |          |          |          |
@@ -146,8 +144,7 @@ A          DS         B          C          D
 |          | E(D; Y') |          |          |
 |          +------------------------------->|
 |          |          |          |          |
-```
-
+~~~
 {: #server-aided-ds title="The DS creates per-member commits" }
 
 # Conventions and Definitions
@@ -170,7 +167,7 @@ objects. An ICommit consists of the header SHeader and a fragment of the
 splittable update path. The latter contains a single HPKE ciphertext and those
 new HPKE public keys that the receiver cannot re-derive on their own.
 
-```tls-presentation
+~~~tls-presentation
 struct {
     ProposalOrRef proposals<V>;
     optional<LeafNode> leaf_node;
@@ -195,13 +192,13 @@ struct {
     MLSMessage sheader; /* PrivateMessage or PublicMessage containing SHeader */
     optional<IUpdatePath> path;
 } ICommit;
-```
+~~~
 
 To accomodate framing of SHeader objects, FramedContent and
 FramedContentAuthData from {{!RFC9420}} are extended with a new content type
 `sheader`.
 
-```tls-presentation
+~~~tls-presentation
 enum {
     /* the rest as in MLS */
     sheader(4),
@@ -233,13 +230,13 @@ struct {
             struct{};
     };
 } FramedContentAuthData;
-```
+~~~
 
 Finally, an SCommit (or ICommit) is sent by serializing it as an MlsMessages.
 Accordingly, the MlsMessage is extended to accomodate the new `mls_scommit` and
 `mls_individual_commit` content types.
 
-```tls-presentation
+~~~tls-presentation
 struct {
     ProtocolVersion version = mls10;
     WireFormat wire_format;
@@ -251,7 +248,7 @@ struct {
             ICommit
     };
 } MLSMessage;
-```
+~~~
 
 ## Constructing Splittable Commits
 
@@ -401,7 +398,6 @@ This document has no IANA actions.
 --- back
 
 # Acknowledgments
-
 {:numbered="false"}
 
 TODO acknowledge.
