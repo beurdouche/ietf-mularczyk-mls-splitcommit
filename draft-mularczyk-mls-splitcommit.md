@@ -92,9 +92,9 @@ A   B   C   D
 In an MLS group with a ratchet tree of this form, a Commit from member 0
 includes two new public keys for nodes X and Y and three HPKE ciphertexts:
 
-1. The path secret for node X encrypted to B
-2. The path secret for node Y encrypted to Z
-3. The path secret for node Y encrypted to C
+1. The path secret PS[X] for node X encrypted to B
+2. The path secret PS[Y] for node Y encrypted to Z
+3. The path secret PS[Y] for node Y encrypted to C
 
 In MLS the same Commit is downloaded by each receiver. Yet, a receiver decrypts
 no more than one of the ciphertexts and can compute at least one (or even two,
@@ -115,37 +115,37 @@ while the large commits carrying all ciphertexts and new public keys are
 represented as splittable commits, SCommit, objects.
 
 ~~~
-A          B          C          D
-| E(B; X') |          |          |
-+--------->|          |          |
-|          |          |          |
-| E(C; Y') |          |          |
-+-------------------->|          |
-|          |          |          |
-| E(D; Y') |          |          |
-+------------------------------->|
-|          |          |          |
+A             B          C          D
+| E(B; PS[X]) |          |          |
++------------>|          |          |
+|             |          |          |
+| E(C; PS[Y]) |          |          |
++----------------------->|          |
+|             |          |          |
+| E(Z; PS[Y]) |          |          |
++---------------------------------->|
+|             |          |          |
 ~~~
-{: #server-aided-direct title="A committer creates per-member commits" }
+{: #server-aided-direct title="A committer creates individual commits" }
 
 ~~~
-A          DS         B          C          D
-| E(B; X') |          |          |          |
-| E(C; Y') |          |          |          |
-| E(D; Y') |          |          |          |
-+--------->|          |          |          |
-|          |          |          |          |
-|          | E(B; X') |          |          |
-|          +--------->|          |          |
-|          |          |          |          |
-|          | E(C; Y') |          |          |
-|          +-------------------->|          |
-|          |          |          |          |
-|          | E(D; Y') |          |          |
-|          +------------------------------->|
-|          |          |          |          |
+A             DS            B          C          D
+| E(B; PS[X]) |             |          |          |
+| E(C; PS[Y]) |             |          |          |
+| E(D; PS[Y]) |             |          |          |
++------------>|             |          |          |
+|             |             |          |          |
+|             | E(B; PS[X]) |          |          |
+|             +------------>|          |          |
+|             |             |          |          |
+|             | E(C; PS[Y]) |          |          |
+|             +----------------------->|          |
+|             |             |          |          |
+|             | E(D; PS[Y]) |          |          |
+|             +---------------------------------->|
+|             |             |          |          |
 ~~~
-{: #server-aided-ds title="The DS creates per-member commits" }
+{: #server-aided-ds title="The DS creates indivitual commits" }
 
 # Conventions and Definitions
 
